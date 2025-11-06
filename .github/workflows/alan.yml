@@ -2,7 +2,7 @@ name: CI/CD Alan
 
 on:
   push:
-    branches: ["alan"]  # Solo se ejecuta cuando haces push a la rama 'alan'
+    branches: ["alan"]
 
 jobs:
   build:
@@ -12,10 +12,13 @@ jobs:
       - name: Checkout del repositorio
         uses: actions/checkout@v4
 
-      - name: Construir la imagen Docker
-        run: docker build -t taller-6:1.0.0 ./Alan
+      - name: Ver estructura de archivos
+        run: ls -R
 
-      - name: Ejecutar contenedor de prueba
+      - name: Construir la imagen Docker
+        run: docker build -t taller-6:1.0.0 .
+
+      - name: Probar ejecución del contenedor
         run: |
           docker run -d --name test-taller6 -p 5000:5000 taller-6:1.0.0
           sleep 3
