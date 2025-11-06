@@ -1,0 +1,26 @@
+name: CI/CD Alan
+
+on:
+  push:
+    branches: ["alan"]  # Solo se ejecuta cuando haces push a la rama 'alan'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout del repositorio
+        uses: actions/checkout@v4
+
+      - name: Construir la imagen Docker
+        run: docker build -t taller-6:1.0.0 ./Alan
+
+      - name: Ejecutar contenedor de prueba
+        run: |
+          docker run -d --name test-taller6 -p 5000:5000 taller-6:1.0.0
+          sleep 3
+          curl -s http://localhost:5000
+
+      - name: Limpiar contenedor
+        if: always()
+        run: docker rm -f test-taller6 || true
